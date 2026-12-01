@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>livegraph</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <main id="canvas-wrap">
+        <canvas id="graph-canvas"></canvas>
+        <svg id="canvas"></svg>
+
+        <!-- floating search -->
+        <div id="search-bar">
+          <input id="search" type="search" placeholder="Search (/)" />
+        </div>
+
+        <!-- floating toolbar -->
+        <div id="toolbar">
+          <button id="reshuffle" title="Re-shuffle layout">↻</button>
+          <button id="toggle-backbone" class="active" title="Backbone only (B)">B</button>
+          <button id="toggle-labels" title="Labels (L)">L</button>
+          <button id="copy-llm-guide" title="Copy LLM instructions">📋</button>
+          <button id="help-btn" title="Shortcuts (?)">?</button>
+        </div>
+
+        <!-- stats -->
+        <div id="stats" class="muted"></div>
+      </main>
+
+      <aside id="content-panel" class="hidden">
+        <button id="close-panel">×</button>
+        <div id="content-body"></div>
+      </aside>
+    </div>
+
+    <!-- hidden filter state -->
+    <div style="display:none">
+      <input id="backbone-only" type="checkbox" checked />
+      <input id="orphans-only" type="checkbox" />
+      <input id="show-labels" type="checkbox" />
+      <input id="weight-slider" type="range" value="0.15" />
+      <span id="weight-value"></span>
+      <div id="cluster-filters"></div>
+      <div id="type-filters"></div>
+    </div>
+
+    <div id="node-preview" class="hidden"></div>
+    <div id="edge-tooltip" class="hidden"></div>
+    <div id="shortcut-overlay" class="hidden">
+      <h3>Keyboard shortcuts</h3>
+      <table>
+        <tr><td><kbd>/</kbd></td><td>Focus search</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Clear selection / exit focus</td></tr>
+        <tr><td><kbd>B</kbd></td><td>Toggle backbone only</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Toggle labels</td></tr>
+        <tr><td><kbd>?</kbd></td><td>This overlay</td></tr>
+        <tr><td>Double-click</td><td>Focus on 2-hop neighbourhood</td></tr>
+        <tr><td>Dbl-click focused</td><td>Expand note into sections</td></tr>
+        <tr><td>Right-click</td><td>Unpin dragged node</td></tr>
+        <tr><td>Click empty</td><td>Deselect / exit focus</td></tr>
+        <tr><td>Scroll</td><td>Zoom (far out = cluster view)</td></tr>
+      </table>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

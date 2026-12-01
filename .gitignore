@@ -1,0 +1,10 @@
+node_modules
+dist
+public/graph.json
+public/layout.json
+.DS_Store
+*.log
+public/embeddings.json
+livegraph.local.json
+.env
+.claude/settings.local.json
